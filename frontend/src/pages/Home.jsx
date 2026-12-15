@@ -1,14 +1,32 @@
+import { Link } from 'react-router-dom'
+import { useAuth } from '../hooks/useAuth'
 import '../App.css'
 
 function Home() {
+  const { user, isAuthenticated, logout } = useAuth()
+
   return (
     <main className="landing">
       <header className="site-header">
-        <a className="brand" href="/" aria-label="QuickDrop home">
+        <Link className="brand" to="/" aria-label="QuickDrop home">
           <span className="brand-mark" aria-hidden="true">Q</span>
           <span>QuickDrop</span>
-        </a>
-        <span className="header-note">Private. Direct. Simple.</span>
+        </Link>
+        <nav className="header-actions" aria-label="Account">
+          {isAuthenticated ? (
+            <>
+              <span className="welcome-note">Hi, {user.displayName}</span>
+              <button className="nav-button" type="button" onClick={logout}>
+                Sign out
+              </button>
+            </>
+          ) : (
+            <>
+              <Link className="nav-link" to="/login">Sign in</Link>
+              <Link className="nav-button" to="/register">Create account</Link>
+            </>
+          )}
+        </nav>
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
@@ -67,10 +85,10 @@ function Home() {
       </section>
 
       <footer className="site-footer">
-        <a className="brand footer-brand" href="/" aria-label="QuickDrop home">
+        <Link className="brand footer-brand" to="/" aria-label="QuickDrop home">
           <span className="brand-mark" aria-hidden="true">Q</span>
           <span>QuickDrop</span>
-        </a>
+        </Link>
         <p>Made for moving files, not keeping them.</p>
       </footer>
     </main>
