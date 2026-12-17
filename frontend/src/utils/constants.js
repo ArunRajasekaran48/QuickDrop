@@ -15,6 +15,13 @@ export const SIGNAL_MESSAGE_TYPES = Object.freeze({
   ERROR: 'ERROR',
 })
 
+export const FILE_MESSAGE_TYPES = Object.freeze({
+  METADATA: 'FILE_METADATA',
+  COMPLETE: 'FILE_COMPLETE',
+})
+
+export const FILE_CHUNK_SIZE = 64 * 1024
+
 export const ICE_SERVERS = [
   { urls: 'stun:stun.l.google.com:19302' },
 ]

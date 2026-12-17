@@ -2,12 +2,18 @@ import { useState } from 'react'
 import { createSession, joinSession } from '../../services/api'
 import useSessionStore from '../../store/useSessionStore'
 import SessionStatus from '../Common/SessionStatus'
+import TransferProgress from '../Common/TransferProgress'
+import useFileTransfer from '../../hooks/useFileTransfer'
+import FileSelector from './FileSelector'
 import QRCodeDisplay from './QRCodeDisplay'
 
 function SessionCreator() {
   const activeSession = useSessionStore((state) => state.activeSession)
+  const dataChannel = useSessionStore((state) => state.dataChannel)
+  const peerConnectionStatus = useSessionStore((state) => state.peerConnectionStatus)
   const setActiveSession = useSessionStore((state) => state.setActiveSession)
   const addActivity = useSessionStore((state) => state.addActivity)
+  const { sendFile, fileTransfer } = useFileTransfer()
   const [error, setError] = useState('')
   const [isCreating, setIsCreating] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -104,6 +110,15 @@ function SessionCreator() {
           )}
           <QRCodeDisplay roomCode={activeSession.roomCode} />
           <SessionStatus />
+          <div className="transfer-tools">
+            <FileSelector
+              onSend={sendFile}
+              isReady={dataChannel?.readyState === 'open'
+                && peerConnectionStatus === 'connected'}
+              isSending={fileTransfer.status === 'sending'}
+            />
+            <TransferProgress transfer={fileTransfer} />
+          </div>
         </div>
       )}
 

@@ -29,6 +29,7 @@ function useWebRTC() {
   }, [addActivity, sendSignal])
 
   const attachDataChannel = useCallback((channel) => {
+    channel.binaryType = 'arraybuffer'
     setDataChannel(channel)
 
     channel.onopen = () => {

@@ -9,6 +9,7 @@ const useSessionStore = create((set) => ({
   peerConnection: null,
   dataChannel: null,
   peerConnectionStatus: 'new',
+  fileTransfer: { status: 'idle' },
   setActiveSession: (activeSession) => set((state) => ({
     activeSession,
     activity: state.activeSession?.sessionId === activeSession?.sessionId
@@ -20,6 +21,7 @@ const useSessionStore = create((set) => ({
     peerConnection: null,
     dataChannel: null,
     peerConnectionStatus: 'new',
+    fileTransfer: { status: 'idle' },
   })),
   updateSessionInfo: (sessionInfo) => set((state) => ({
     activeSession: state.activeSession
@@ -48,6 +50,10 @@ const useSessionStore = create((set) => ({
   setPeerConnection: (peerConnection) => set({ peerConnection }),
   setDataChannel: (dataChannel) => set({ dataChannel }),
   setPeerConnectionStatus: (peerConnectionStatus) => set({ peerConnectionStatus }),
+  setFileTransfer: (fileTransfer) => set({ fileTransfer }),
+  updateFileTransfer: (changes) => set((state) => ({
+    fileTransfer: { ...state.fileTransfer, ...changes },
+  })),
   sendSignal: (message) => {
     const socket = useSessionStore.getState().webSocket
     if (!socket || socket.readyState !== WebSocket.OPEN) {
@@ -66,6 +72,7 @@ const useSessionStore = create((set) => ({
     peerConnection: null,
     dataChannel: null,
     peerConnectionStatus: 'new',
+    fileTransfer: { status: 'idle' },
   }),
 }))
 

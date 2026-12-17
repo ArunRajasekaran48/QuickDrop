@@ -781,6 +781,161 @@
   margin-top: 8px;
 }
 
+.transfer-tools {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.file-selector,
+.transfer-progress,
+.received-file {
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+}
+
+.file-selector h3,
+.transfer-progress h3,
+.received-file h3 {
+  max-width: 100%;
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.file-selector-hint {
+  display: block;
+  margin: 7px 0 11px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.file-picker-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 15px;
+  border-radius: 8px;
+  background: var(--green);
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.file-picker-button:hover {
+  background: var(--green-dark);
+}
+
+.file-input:focus-visible + .file-picker-button {
+  outline: 3px solid rgba(24, 122, 86, 0.24);
+  outline-offset: 3px;
+}
+
+.file-picker-disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.transfer-progress-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.transfer-progress-heading .result-label {
+  margin: 0 0 6px;
+}
+
+.transfer-percent {
+  color: var(--green-dark);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.transfer-progress-bar {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 14px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 99px;
+  background: #e7eee9;
+  color: var(--green);
+  accent-color: var(--green);
+}
+
+.transfer-progress-bar::-webkit-progress-bar {
+  border-radius: 99px;
+  background: #e7eee9;
+}
+
+.transfer-progress-bar::-webkit-progress-value {
+  border-radius: 99px;
+  background: var(--green);
+}
+
+.transfer-progress-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.transfer-progress .success-note {
+  max-width: none;
+  margin-top: 12px;
+  text-align: left;
+}
+
+.received-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.received-file-copy {
+  min-width: 0;
+}
+
+.received-file-copy .result-label {
+  margin-bottom: 6px;
+}
+
+.received-file-copy > p:last-child {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.download-button {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0 14px;
+  font-size: 12px;
+}
+
 @media (max-width: 700px) {
   .landing {
     width: min(100% - 36px, 540px);
@@ -892,6 +1047,11 @@
   .session-panel {
     margin: 32px 0 auto;
     padding: 28px 22px;
+  }
+
+  .received-file {
+    align-items: stretch;
+    flex-direction: column;
   }
 
   .status-summary {

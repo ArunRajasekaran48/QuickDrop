@@ -3,12 +3,16 @@ import { useSearchParams } from 'react-router-dom'
 import { getSessionInfo, joinSession } from '../../services/api'
 import useSessionStore from '../../store/useSessionStore'
 import SessionStatus from '../Common/SessionStatus'
+import FileReceiver from './FileReceiver'
+import TransferProgress from '../Common/TransferProgress'
+import useFileTransfer from '../../hooks/useFileTransfer'
 
 function SessionJoiner() {
   const [searchParams] = useSearchParams()
   const activeSession = useSessionStore((state) => state.activeSession)
   const setActiveSession = useSessionStore((state) => state.setActiveSession)
   const addActivity = useSessionStore((state) => state.addActivity)
+  const { downloadFile, fileTransfer } = useFileTransfer()
   const [roomCode, setRoomCode] = useState(
     () => (searchParams.get('roomCode') || '').toUpperCase(),
   )
@@ -63,6 +67,13 @@ function SessionJoiner() {
             You joined the room. Keep this page open while the sender connects.
           </p>
           <SessionStatus />
+          <div className="transfer-tools">
+            <TransferProgress transfer={fileTransfer} />
+            <FileReceiver
+              transfer={fileTransfer}
+              onDownload={downloadFile}
+            />
+          </div>
         </div>
       ) : (
         <form className="auth-form join-form" onSubmit={handleSubmit}>

@@ -71,6 +71,10 @@ export const joinSession = async (roomCode) => {
   return response.data
 }
 
+export const recordTransfer = async (sessionId, transfer) => {
+  await api.post(`/sessions/${encodeURIComponent(sessionId)}/transfers`, transfer)
+}
+
 function getDeviceType() {
   const userAgent = navigator.userAgent
   if (/tablet|ipad/i.test(userAgent)) {
