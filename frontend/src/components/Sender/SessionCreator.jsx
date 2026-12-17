@@ -1,0 +1,96 @@
+import { useState } from 'react'
+import { createSession, joinSession } from '../../services/api'
+import useSessionStore from '../../store/useSessionStore'
+import QRCodeDisplay from './QRCodeDisplay'
+
+function SessionCreator() {
+  const activeSession = useSessionStore((state) => state.activeSession)
+  const setActiveSession = useSessionStore((state) => state.setActiveSession)
+  const [error, setError] = useState('')
+  const [isCreating, setIsCreating] = useState(false)
+  const [copied, setCopied] = useState(false)
+
+  const handleCreate = async () => {
+    setError('')
+    setCopied(false)
+    setIsCreating(true)
+
+    try {
+      const created = activeSession?.role === 'SENDER'
+        ? activeSession
+        : await createSession()
+
+      if (!activeSession || activeSession.role !== 'SENDER') {
+        setActiveSession({ ...created, role: 'SENDER' })
+      }
+
+      const peer = await joinSession(created.roomCode)
+      setActiveSession({ ...created, ...peer, role: 'SENDER' })
+    } catch (requestError) {
+      setError(requestError.message)
+    } finally {
+      setIsCreating(false)
+    }
+  }
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(activeSession.roomCode)
+      setCopied(true)
+    } catch {
+      setError('Could not copy the room code. Select and copy it manually.')
+    }
+  }
+
+  return (
+    <section className="session-panel" aria-labelledby="create-session-title">
+      <p className="eyebrow">SEND A FILE</p>
+      <h2 id="create-session-title">Create a sharing room</h2>
+      <p className="session-description">
+        Start a room, then share its code or QR with the person receiving your file.
+      </p>
+
+      {activeSession?.role !== 'SENDER' ? (
+        <button
+          className="primary-button session-submit"
+          type="button"
+          onClick={handleCreate}
+          disabled={isCreating}
+        >
+          {isCreating ? 'Creating your room...' : 'Create sharing room'}
+        </button>
+      ) : (
+        <div className="session-result" aria-live="polite">
+          <p className="result-label">YOUR ROOM CODE</p>
+          <div className="room-code">{activeSession.roomCode}</div>
+          <button className="copy-button" type="button" onClick={handleCopy}>
+            {copied ? 'Copied' : 'Copy room code'}
+          </button>
+          {!activeSession.token && (
+            <button
+              className="secondary-button retry-session"
+              type="button"
+              onClick={handleCreate}
+              disabled={isCreating}
+            >
+              {isCreating ? 'Connecting...' : 'Retry sender connection'}
+            </button>
+          )}
+          {activeSession.expiresAt && (
+            <p className="expiry-note">
+              This room expires at {new Date(activeSession.expiresAt).toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit',
+              })}.
+            </p>
+          )}
+          <QRCodeDisplay roomCode={activeSession.roomCode} />
+        </div>
+      )}
+
+      {error && <p className="form-error" role="alert">{error}</p>}
+    </section>
+  )
+}
+
+export default SessionCreator

@@ -36,7 +36,17 @@ function Home() {
           QuickDrop is a peer-to-peer file sharing app. Connect two devices and
           send files directly, without storing them on a central server.
         </p>
-        <a className="text-link" href="#how-it-works">
+        {isAuthenticated ? (
+          <div className="hero-actions">
+            <Link className="primary-link" to="/sender">Create a room</Link>
+            <Link className="secondary-link" to="/receiver">Join a room</Link>
+          </div>
+        ) : (
+          <Link className="text-link" to="/register">
+            Create an account to start sharing <span aria-hidden="true">→</span>
+          </Link>
+        )}
+        <a className="text-link how-link" href="#how-it-works">
           See how it works <span aria-hidden="true">↓</span>
         </a>
         <div className="hero-art" aria-hidden="true">

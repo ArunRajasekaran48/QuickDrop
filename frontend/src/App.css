@@ -135,6 +135,50 @@
   text-underline-offset: 4px;
 }
 
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.primary-link,
+.secondary-link {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primary-link {
+  background: var(--green);
+  color: #fff;
+}
+
+.primary-link:hover {
+  background: var(--green-dark);
+}
+
+.secondary-link {
+  border-color: #c9ded2;
+  background: #fff;
+  color: var(--green-dark);
+}
+
+.secondary-link:hover {
+  background: #f1f8f4;
+}
+
+.how-link {
+  margin-top: 16px;
+}
+
 .hero-art {
   display: flex;
   width: min(740px, 100%);
@@ -447,6 +491,141 @@
   text-underline-offset: 3px;
 }
 
+.session-page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 20px 48px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(24, 122, 86, 0.08), transparent 56%),
+    #f8faf8;
+}
+
+.session-page > .auth-brand {
+  align-self: flex-start;
+  margin: 0 max(calc((100vw - 1120px) / 2 - 20px), 0px);
+}
+
+.session-panel {
+  width: min(100%, 520px);
+  margin: auto;
+  padding: 38px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 22px 64px rgba(37, 68, 52, 0.08);
+}
+
+.session-panel > .eyebrow {
+  margin-bottom: 12px;
+}
+
+.session-panel h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 30px;
+  letter-spacing: -1.1px;
+}
+
+.session-description {
+  margin: 10px 0 26px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.session-submit {
+  width: 100%;
+}
+
+.session-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8px;
+}
+
+.result-label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.room-code {
+  color: var(--green-dark);
+  font-size: clamp(32px, 8vw, 46px);
+  font-weight: 800;
+  letter-spacing: 3px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.copy-button,
+.secondary-button {
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid #c9ded2;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--green-dark);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.copy-button {
+  margin-top: 14px;
+}
+
+.copy-button:hover,
+.secondary-button:hover:not(:disabled) {
+  background: #f1f8f4;
+}
+
+.retry-session {
+  margin-top: 10px;
+}
+
+.expiry-note,
+.success-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.success-note {
+  max-width: 330px;
+}
+
+.qr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.qr-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.join-form {
+  margin-top: 8px;
+}
+
 @media (max-width: 700px) {
   .landing {
     width: min(100% - 36px, 540px);
@@ -467,6 +646,17 @@
 
   .hero-copy {
     font-size: 15px;
+  }
+
+  .hero-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .primary-link,
+  .secondary-link {
+    padding: 0 13px;
+    font-size: 12px;
   }
 
   .hero-art {
@@ -525,12 +715,26 @@
     padding: 20px 16px 32px;
   }
 
+  .session-page {
+    padding: 20px 16px 32px;
+  }
+
   .auth-brand {
     align-self: center;
     margin: 0;
   }
 
   .auth-card {
+    margin: 32px 0 auto;
+    padding: 28px 22px;
+  }
+
+  .session-page > .auth-brand {
+    align-self: center;
+    margin: 0;
+  }
+
+  .session-panel {
     margin: 32px 0 auto;
     padding: 28px 22px;
   }

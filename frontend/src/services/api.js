@@ -47,4 +47,39 @@ export const loginUser = async ({ email, password }) => {
   return response.data
 }
 
+export const createSession = async () => {
+  const response = await api.post('/sessions', {
+    deviceType: getDeviceType(),
+    userAgent: navigator.userAgent,
+  })
+  return response.data
+}
+
+export const getSessionInfo = async (roomCode) => {
+  const response = await api.get(`/sessions/${encodeURIComponent(roomCode)}`)
+  return response.data
+}
+
+export const joinSession = async (roomCode) => {
+  const response = await api.post(
+    `/sessions/${encodeURIComponent(roomCode)}/join`,
+    {
+      deviceType: getDeviceType(),
+      userAgent: navigator.userAgent,
+    },
+  )
+  return response.data
+}
+
+function getDeviceType() {
+  const userAgent = navigator.userAgent
+  if (/tablet|ipad/i.test(userAgent)) {
+    return 'TABLET'
+  }
+  if (/mobile|android|iphone/i.test(userAgent)) {
+    return 'MOBILE'
+  }
+  return 'DESKTOP'
+}
+
 export default api
