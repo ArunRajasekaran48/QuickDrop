@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { createSession, joinSession } from '../../services/api'
 import useSessionStore from '../../store/useSessionStore'
+import SessionStatus from '../Common/SessionStatus'
 import QRCodeDisplay from './QRCodeDisplay'
 
 function SessionCreator() {
   const activeSession = useSessionStore((state) => state.activeSession)
   const setActiveSession = useSessionStore((state) => state.setActiveSession)
+  const addActivity = useSessionStore((state) => state.addActivity)
   const [error, setError] = useState('')
   const [isCreating, setIsCreating] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -21,11 +23,27 @@ function SessionCreator() {
         : await createSession()
 
       if (!activeSession || activeSession.role !== 'SENDER') {
-        setActiveSession({ ...created, role: 'SENDER' })
+        setActiveSession({
+          ...created,
+          status: 'WAITING',
+          peersConnected: 1,
+          maxPeers: 2,
+          canJoin: true,
+          role: 'SENDER',
+        })
       }
 
       const peer = await joinSession(created.roomCode)
-      setActiveSession({ ...created, ...peer, role: 'SENDER' })
+      setActiveSession({
+        ...created,
+        ...peer,
+        status: 'WAITING',
+        peersConnected: 1,
+        maxPeers: 2,
+        canJoin: true,
+        role: 'SENDER',
+      })
+      addActivity('You created the room and joined as the sender.')
     } catch (requestError) {
       setError(requestError.message)
     } finally {
@@ -85,6 +103,7 @@ function SessionCreator() {
             </p>
           )}
           <QRCodeDisplay roomCode={activeSession.roomCode} />
+          <SessionStatus />
         </div>
       )}
 

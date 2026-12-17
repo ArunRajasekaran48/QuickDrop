@@ -2,11 +2,13 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { getSessionInfo, joinSession } from '../../services/api'
 import useSessionStore from '../../store/useSessionStore'
+import SessionStatus from '../Common/SessionStatus'
 
 function SessionJoiner() {
   const [searchParams] = useSearchParams()
   const activeSession = useSessionStore((state) => state.activeSession)
   const setActiveSession = useSessionStore((state) => state.setActiveSession)
+  const addActivity = useSessionStore((state) => state.addActivity)
   const [roomCode, setRoomCode] = useState(
     () => (searchParams.get('roomCode') || '').toUpperCase(),
   )
@@ -29,9 +31,15 @@ function SessionJoiner() {
       setActiveSession({
         ...sessionInfo,
         ...peer,
+        peersConnected: Math.min(
+          (sessionInfo.peersConnected || 0) + 1,
+          sessionInfo.maxPeers || 2,
+        ),
+        canJoin: false,
         roomCode: normalizedCode,
         role: 'RECEIVER',
       })
+      addActivity('You joined the room as the receiver.')
     } catch (requestError) {
       setError(requestError.message)
     } finally {
@@ -54,6 +62,7 @@ function SessionJoiner() {
           <p className="success-note">
             You joined the room. Keep this page open while the sender connects.
           </p>
+          <SessionStatus />
         </div>
       ) : (
         <form className="auth-form join-form" onSubmit={handleSubmit}>

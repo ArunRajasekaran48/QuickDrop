@@ -603,6 +603,122 @@
   max-width: 330px;
 }
 
+.live-session-status {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.status-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #f9fbf9;
+}
+
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #d29b37;
+}
+
+.status-ready .status-dot {
+  background: var(--green);
+  box-shadow: 0 0 0 4px rgba(24, 122, 86, 0.1);
+}
+
+.status-inactive .status-dot {
+  background: #bd4d43;
+}
+
+.peer-count {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.status-refresh-error {
+  margin: 8px 0 0;
+  color: #a33a32;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.activity-panel {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  text-align: left;
+}
+
+.activity-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.activity-heading h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.activity-heading > span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.empty-activity {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.activity-list {
+  display: flex;
+  max-height: 150px;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activity-entry {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 8px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.activity-entry time {
+  color: #87958d;
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-error span {
+  color: #a33a32;
+}
+
 .qr-card {
   display: flex;
   flex-direction: column;
@@ -737,6 +853,11 @@
   .session-panel {
     margin: 32px 0 auto;
     padding: 28px 22px;
+  }
+
+  .status-summary {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .hero-art {
