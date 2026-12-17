@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { createSession, joinSession } from '../../services/api'
 import useSessionStore from '../../store/useSessionStore'
 import SessionStatus from '../Common/SessionStatus'
+import SessionActions from '../Common/SessionActions'
 import TransferProgress from '../Common/TransferProgress'
 import useFileTransfer from '../../hooks/useFileTransfer'
 import FileSelector from './FileSelector'
@@ -17,6 +18,7 @@ function SessionCreator() {
   const [error, setError] = useState('')
   const [isCreating, setIsCreating] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [closeMessage, setCloseMessage] = useState('')
 
   const handleCreate = async () => {
     setError('')
@@ -75,14 +77,17 @@ function SessionCreator() {
       </p>
 
       {activeSession?.role !== 'SENDER' ? (
-        <button
-          className="primary-button session-submit"
-          type="button"
-          onClick={handleCreate}
-          disabled={isCreating}
-        >
-          {isCreating ? 'Creating your room...' : 'Create sharing room'}
-        </button>
+        <>
+          {closeMessage && <p className="success-note">{closeMessage}</p>}
+          <button
+            className="primary-button session-submit"
+            type="button"
+            onClick={handleCreate}
+            disabled={isCreating}
+          >
+            {isCreating ? 'Creating your room...' : 'Create sharing room'}
+          </button>
+        </>
       ) : (
         <div className="session-result" aria-live="polite">
           <p className="result-label">YOUR ROOM CODE</p>
@@ -110,11 +115,14 @@ function SessionCreator() {
           )}
           <QRCodeDisplay roomCode={activeSession.roomCode} />
           <SessionStatus />
+          <SessionActions onClosed={() => setCloseMessage('Your sharing room was closed.')} />
           <div className="transfer-tools">
             <FileSelector
               onSend={sendFile}
               isReady={dataChannel?.readyState === 'open'
-                && peerConnectionStatus === 'connected'}
+                && peerConnectionStatus === 'connected'
+                && activeSession.status !== 'EXPIRED'
+                && activeSession.status !== 'CLOSED'}
               isSending={fileTransfer.status === 'sending'}
             />
             <TransferProgress transfer={fileTransfer} />

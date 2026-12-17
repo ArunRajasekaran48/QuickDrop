@@ -26,7 +26,10 @@ api.interceptors.response.use(
         ? 'Unable to reach QuickDrop. Check that the backend is running.'
         : error.message)
 
-    return Promise.reject(new Error(message))
+    const requestError = new Error(message)
+    requestError.status = error.response?.status
+    requestError.code = error.response?.data?.errorCode
+    return Promise.reject(requestError)
   },
 )
 
@@ -73,6 +76,10 @@ export const joinSession = async (roomCode) => {
 
 export const recordTransfer = async (sessionId, transfer) => {
   await api.post(`/sessions/${encodeURIComponent(sessionId)}/transfers`, transfer)
+}
+
+export const closeSession = async (sessionId) => {
+  await api.delete(`/sessions/${encodeURIComponent(sessionId)}`)
 }
 
 function getDeviceType() {

@@ -5,6 +5,7 @@ import { ICE_SERVERS, SIGNAL_MESSAGE_TYPES } from '../utils/constants'
 function useWebRTC() {
   const sessionId = useSessionStore((state) => state.activeSession?.sessionId)
   const role = useSessionStore((state) => state.activeSession?.role)
+  const sessionStatus = useSessionStore((state) => state.activeSession?.status)
   const remotePeer = useSessionStore((state) => state.remotePeer)
   const remotePeerId = remotePeer?.peerId
   const sendSignal = useSessionStore((state) => state.sendSignal)
@@ -265,6 +266,21 @@ function useWebRTC() {
       setPeerConnectionStatus('closed')
     }
   }, [sessionId, setDataChannel, setPeerConnection, setPeerConnectionStatus])
+
+  useEffect(() => {
+    if (sessionStatus !== 'EXPIRED' && sessionStatus !== 'CLOSED') {
+      return
+    }
+
+    const connection = peerConnectionRef.current
+    peerConnectionRef.current = null
+    if (connection) {
+      connection.close()
+    }
+    setPeerConnection(null)
+    setDataChannel(null)
+    setPeerConnectionStatus('closed')
+  }, [sessionStatus, setDataChannel, setPeerConnection, setPeerConnectionStatus])
 }
 
 export default useWebRTC

@@ -590,6 +590,70 @@
   margin-top: 10px;
 }
 
+.session-actions {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.close-room-button {
+  padding: 7px 10px;
+  border: 0;
+  background: transparent;
+  color: #a33a32;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.close-room-button:hover {
+  color: #7f2721;
+}
+
+.close-confirmation {
+  padding: 13px;
+  border: 1px solid #f0d2cf;
+  border-radius: 10px;
+  background: #fff9f8;
+}
+
+.close-confirmation > p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+  text-align: center;
+}
+
+.close-confirmation-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.danger-button {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #a33a32;
+  color: #fff;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.danger-button:hover:not(:disabled) {
+  background: #7f2721;
+}
+
+.danger-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
 .expiry-note,
 .success-note {
   margin: 12px 0 0;
@@ -1047,6 +1111,11 @@
   .session-panel {
     margin: 32px 0 auto;
     padding: 28px 22px;
+  }
+
+  .close-confirmation-buttons {
+    align-items: stretch;
+    flex-direction: column;
   }
 
   .received-file {

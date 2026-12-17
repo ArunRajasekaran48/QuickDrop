@@ -18,6 +18,7 @@ function useSessionStatus() {
     }
 
     let isActive = true
+    let isTerminal = false
     let timeoutId
 
     const refreshStatus = async () => {
@@ -30,6 +31,9 @@ function useSessionStatus() {
         setStatusError('')
         lastError.current = ''
         updateSessionInfo(info)
+        if (info.status === 'CLOSED' || info.status === 'EXPIRED') {
+          isTerminal = true
+        }
 
         const snapshot = `${info.status}:${info.peersConnected}/${info.maxPeers}`
         if (previousSnapshot.current !== snapshot) {
@@ -44,13 +48,24 @@ function useSessionStatus() {
           return
         }
 
+        if (error.status === 410 || error.code === 'SESSION_EXPIRED') {
+          isTerminal = true
+          updateSessionInfo({ status: 'EXPIRED', canJoin: false })
+          setStatusError('This room has expired.')
+          if (previousSnapshot.current !== 'EXPIRED') {
+            addActivity('Room expired. The peer connection is being closed.', 'warning')
+            previousSnapshot.current = 'EXPIRED'
+          }
+          return
+        }
+
         setStatusError(error.message)
         if (lastError.current !== error.message) {
           addActivity(`Could not refresh room status: ${error.message}`, 'error')
           lastError.current = error.message
         }
       } finally {
-        if (isActive) {
+        if (isActive && !isTerminal) {
           timeoutId = window.setTimeout(refreshStatus, STATUS_REFRESH_INTERVAL_MS)
         }
       }
