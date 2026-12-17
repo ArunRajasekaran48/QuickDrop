@@ -251,6 +251,7 @@ function useWebRTC() {
   ])
 
   useEffect(() => {
+    setPeerConnectionStatus('new')
     offerCreatedRef.current = false
     pendingCandidatesRef.current = []
     lastConnectionStateRef.current = ''
@@ -260,10 +261,10 @@ function useWebRTC() {
       peerConnectionRef.current = null
       if (connection) {
         connection.close()
+        setPeerConnection(null)
+        setDataChannel(null)
+        setPeerConnectionStatus('closed')
       }
-      setPeerConnection(null)
-      setDataChannel(null)
-      setPeerConnectionStatus('closed')
     }
   }, [sessionId, setDataChannel, setPeerConnection, setPeerConnectionStatus])
 

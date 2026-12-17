@@ -59,6 +59,7 @@ public class SecurityConfig {
 
         // ✅ Explicitly allow frontend origin
         config.setAllowedOrigins(List.of(
+                "http://localhost:5173",
                 "http://localhost:3000",
                 "https://any-share-file-sharing-application.vercel.app"
         ));

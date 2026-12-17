@@ -24,11 +24,12 @@ function useWebSocket() {
   const wsUrl = session?.wsUrl
   const token = session?.token
   const sessionStatus = session?.status
+  const isSessionTerminal = sessionStatus === 'EXPIRED' || sessionStatus === 'CLOSED'
 
   useEffect(() => {
     if (!sessionId || !wsUrl || !token
-        || sessionStatus === 'EXPIRED' || sessionStatus === 'CLOSED') {
-      if (sessionStatus === 'EXPIRED' || sessionStatus === 'CLOSED') {
+        || isSessionTerminal) {
+      if (isSessionTerminal) {
         setSignalingStatus('disconnected')
       }
       return undefined
@@ -132,8 +133,8 @@ function useWebSocket() {
   }, [
     addActivity,
     clearWebSocket,
+    isSessionTerminal,
     sessionId,
-    sessionStatus,
     setRemotePeer,
     setSignalingStatus,
     setWebSocket,
