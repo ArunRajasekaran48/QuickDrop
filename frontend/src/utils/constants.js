@@ -5,3 +5,12 @@ export const REFRESH_TOKEN_KEY = 'quickdrop.refreshToken'
 export const USER_ID_KEY = 'quickdrop.userId'
 export const USER_EMAIL_KEY = 'quickdrop.email'
 export const USER_DISPLAY_NAME_KEY = 'quickdrop.displayName'
+
+export const SIGNAL_MESSAGE_TYPES = Object.freeze({
+  OFFER: 'OFFER',
+  ANSWER: 'ANSWER',
+  ICE_CANDIDATE: 'ICE_CANDIDATE',
+  PEER_JOINED: 'PEER_JOINED',
+  PEER_DISCONNECTED: 'PEER_DISCONNECTED',
+  ERROR: 'ERROR',
+})

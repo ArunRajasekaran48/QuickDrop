@@ -3,11 +3,17 @@ import { create } from 'zustand'
 const useSessionStore = create((set) => ({
   activeSession: null,
   activity: [],
+  signalingStatus: 'disconnected',
+  webSocket: null,
+  remotePeer: null,
   setActiveSession: (activeSession) => set((state) => ({
     activeSession,
     activity: state.activeSession?.sessionId === activeSession?.sessionId
       ? state.activity
       : [],
+    signalingStatus: 'disconnected',
+    webSocket: null,
+    remotePeer: null,
   })),
   updateSessionInfo: (sessionInfo) => set((state) => ({
     activeSession: state.activeSession
@@ -25,7 +31,30 @@ const useSessionStore = create((set) => ({
       ...state.activity,
     ].slice(0, 20),
   })),
-  clearActiveSession: () => set({ activeSession: null, activity: [] }),
+  setSignalingStatus: (signalingStatus) => set({ signalingStatus }),
+  setWebSocket: (webSocket) => set({ webSocket }),
+  clearWebSocket: (webSocket) => set((state) => (
+    state.webSocket === webSocket
+      ? { webSocket: null }
+      : state
+  )),
+  setRemotePeer: (remotePeer) => set({ remotePeer }),
+  sendSignal: (message) => {
+    const socket = useSessionStore.getState().webSocket
+    if (!socket || socket.readyState !== WebSocket.OPEN) {
+      return false
+    }
+
+    socket.send(JSON.stringify(message))
+    return true
+  },
+  clearActiveSession: () => set({
+    activeSession: null,
+    activity: [],
+    signalingStatus: 'disconnected',
+    webSocket: null,
+    remotePeer: null,
+  }),
 }))
 
 export default useSessionStore

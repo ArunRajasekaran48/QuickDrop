@@ -658,6 +658,31 @@
   line-height: 1.5;
 }
 
+.signaling-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.signaling-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d29b37;
+}
+
+.signaling-connected .signaling-dot {
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(24, 122, 86, 0.1);
+}
+
+.signaling-error .signaling-dot {
+  background: #bd4d43;
+}
+
 .activity-panel {
   margin-top: 12px;
   padding: 14px;
@@ -717,6 +742,10 @@
 
 .activity-error span {
   color: #a33a32;
+}
+
+.activity-warning span {
+  color: #94671b;
 }
 
 .qr-card {
