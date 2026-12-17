@@ -14,3 +14,7 @@ export const SIGNAL_MESSAGE_TYPES = Object.freeze({
   PEER_DISCONNECTED: 'PEER_DISCONNECTED',
   ERROR: 'ERROR',
 })
+
+export const ICE_SERVERS = [
+  { urls: 'stun:stun.l.google.com:19302' },
+]

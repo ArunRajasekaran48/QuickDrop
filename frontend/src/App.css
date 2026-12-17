@@ -683,6 +683,16 @@
   background: #bd4d43;
 }
 
+.peer-connected .signaling-dot {
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(24, 122, 86, 0.1);
+}
+
+.peer-failed .signaling-dot,
+.peer-closed .signaling-dot {
+  background: #bd4d43;
+}
+
 .activity-panel {
   margin-top: 12px;
   padding: 14px;

@@ -6,6 +6,9 @@ const useSessionStore = create((set) => ({
   signalingStatus: 'disconnected',
   webSocket: null,
   remotePeer: null,
+  peerConnection: null,
+  dataChannel: null,
+  peerConnectionStatus: 'new',
   setActiveSession: (activeSession) => set((state) => ({
     activeSession,
     activity: state.activeSession?.sessionId === activeSession?.sessionId
@@ -14,6 +17,9 @@ const useSessionStore = create((set) => ({
     signalingStatus: 'disconnected',
     webSocket: null,
     remotePeer: null,
+    peerConnection: null,
+    dataChannel: null,
+    peerConnectionStatus: 'new',
   })),
   updateSessionInfo: (sessionInfo) => set((state) => ({
     activeSession: state.activeSession
@@ -39,6 +45,9 @@ const useSessionStore = create((set) => ({
       : state
   )),
   setRemotePeer: (remotePeer) => set({ remotePeer }),
+  setPeerConnection: (peerConnection) => set({ peerConnection }),
+  setDataChannel: (dataChannel) => set({ dataChannel }),
+  setPeerConnectionStatus: (peerConnectionStatus) => set({ peerConnectionStatus }),
   sendSignal: (message) => {
     const socket = useSessionStore.getState().webSocket
     if (!socket || socket.readyState !== WebSocket.OPEN) {
@@ -54,6 +63,9 @@ const useSessionStore = create((set) => ({
     signalingStatus: 'disconnected',
     webSocket: null,
     remotePeer: null,
+    peerConnection: null,
+    dataChannel: null,
+    peerConnectionStatus: 'new',
   }),
 }))
 

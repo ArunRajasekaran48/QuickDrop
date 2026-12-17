@@ -1,5 +1,6 @@
 import useSessionStatus from '../../hooks/useSessionStatus'
 import useWebSocket from '../../hooks/useWebSocket'
+import useWebRTC from '../../hooks/useWebRTC'
 import useSessionStore from '../../store/useSessionStore'
 import LogViewer from './LogViewer'
 import StatusIndicator from './StatusIndicator'
@@ -8,8 +9,10 @@ function SessionStatus() {
   const activeSession = useSessionStore((state) => state.activeSession)
   const activity = useSessionStore((state) => state.activity)
   const signalingStatus = useSessionStore((state) => state.signalingStatus)
+  const peerConnectionStatus = useSessionStore((state) => state.peerConnectionStatus)
   const { statusError } = useSessionStatus()
   useWebSocket()
+  useWebRTC()
 
   if (!activeSession) {
     return null
@@ -32,6 +35,12 @@ function SessionStatus() {
               : signalingStatus === 'error'
                 ? 'connection error'
                 : 'disconnected'}
+        </span>
+      </div>
+      <div className={`signaling-summary peer-connection-summary peer-${peerConnectionStatus}`} aria-live="polite">
+        <span className="signaling-dot" aria-hidden="true" />
+        <span>
+          Peer connection: {peerConnectionStatus}
         </span>
       </div>
       {statusError && (
